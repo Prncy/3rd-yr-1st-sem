@@ -1,138 +1,102 @@
 # CS351 Practice Test 01 — Errors
 
-**Topic:** Numerical errors  
-**Total:** 30 marks  
-**Suggested time:** 40 minutes  
-**Status:** Practice test — attempt independently
+**Topic:** Numerical errors and error propagation  
+**Total:** 25 marks  
+**Suggested time:** 30–35 minutes  
+**Purpose:** Short warm-up before moving to the next CS351 topics.
 
 ## Instructions
 
-- Attempt every question.
-- Show all calculations and state the formulas you use.
-- Give suitable units where applicable.
-- Do not use worked solutions or search for answers while attempting the test.
-- If you are unsure, show your best attempt rather than leaving the entire question blank.
-- Submit your answers in the ChatGPT study conversation for marking. You do not need to commit your answers to this repository.
+- Show your derivation steps; do not write only the final formula.
+- Use absolute values when forming maximum error bounds.
+- For multiplication and division, use the first-order error-propagation approximation.
+- Show substitutions and calculations in the application questions.
+- Attempt independently, then submit your working for marking.
 
 ---
 
-## Part A — Core concepts (6 marks)
+## Question 1 — Addition and subtraction (5 marks)
 
-**Question 1 (2 marks)**
+Let the true values be \(x\) and \(y\), and let their approximate values be \(\bar{x}\) and \(\bar{y}\). Define the absolute errors as \(e_{Ax}=|x-\bar{x}|\) and \(e_{Ay}=|y-\bar{y}|\).
 
-Define:
+Starting from the definitions of addition and subtraction:
 
-a. Absolute error. (1)
+a. Show that the maximum absolute error bound for \(z=x+y\) is
+\[
+e_{Az}\leq e_{Ax}+e_{Ay}.
+\]
+(3)
 
-b. Relative error. (1)
+b. Show that the same maximum absolute error bound applies to \(z=x-y\). (2)
 
-**Question 2 (2 marks)**
+## Question 2 — Multiplication and division (10 marks)
 
-Explain the difference between rounding error and truncation error. Give one numerical example of each.
+Let
+\[
+z=xy,\qquad \bar{z}=\bar{x}\bar{y}
+\]
+for multiplication, and
+\[
+z=\frac{x}{y},\qquad \bar{z}=\frac{\bar{x}}{\bar{y}}
+\]
+for division.
 
-**Question 3 (2 marks)**
+a. Derive the first-order relative-error propagation formula for multiplication. (4)
 
-A numerical result can have a small absolute error but a relatively large relative error. Explain how this can happen.
+b. Derive the first-order relative-error propagation formula for division. Show the steps clearly and obtain
+\[
+e_{Az}\approx
+\left|\frac{x}{y}\right|
+\left(
+\left|\frac{e_{Ax}}{x}\right|
++
+\left|\frac{e_{Ay}}{y}\right|
+\right).
+\]
+(6)
 
-## Part B — Error calculations (10 marks)
+*Assume the input errors are small enough for products of error terms to be neglected. For division, assume \(y\neq 0\).*
 
-**Question 4 (4 marks)**
+## Question 3 — Applying addition and subtraction rules (4 marks)
 
-The accepted value of a quantity is 80.0 units, while an experiment produces 78.4 units.
+Two quantities are measured as
+\[
+x=24.0\pm0.2,\qquad y=8.0\pm0.1.
+\]
 
 Calculate:
 
-a. The absolute error. (1)
+a. The approximate value and maximum absolute-error bound for \(x+y\). (2)
 
-b. The relative error. (2)
+b. The approximate value and maximum absolute-error bound for \(x-y\). (2)
 
-c. The percentage error. (1)
+## Question 4 — Applying multiplication and division rules (6 marks)
 
-**Question 5 (3 marks)**
-
-A number is recorded as 12.46 after rounding to two decimal places.
-
-a. State the maximum possible absolute rounding error, assuming conventional rounding to the nearest hundredth. (2)
-
-b. Give the interval of values that could have rounded to 12.46. (1)
-
-**Question 6 (3 marks)**
-
-A calculation uses the value 3.14159 but stores it as 3.14.
-
-a. Identify the type of error introduced. (1)
-
-b. Calculate the absolute error caused by this replacement. (1)
-
-c. Calculate the relative error, using 3.14159 as the accepted value. (1)
-
-## Part C — Error propagation (10 marks)
-
-For this section, use the standard first-order rules for maximum absolute-error bounds. State any assumptions you make.
-
-**Question 7 (4 marks)**
-
-Two measured lengths are:
-
+Two quantities are measured as
 \[
-A = 12.0 \pm 0.1\text{ cm}, \qquad
-B = 8.0 \pm 0.2\text{ cm}
+x=12.0\pm0.1,\qquad y=4.00\pm0.02.
 \]
 
-a. Find the measured value of \(A+B\). (1)
+Using the first-order relative-error propagation rule, calculate:
 
-b. Find the maximum absolute-error bound for the sum. (1)
+a. The approximate product \(z=xy\), its maximum relative-error bound, and its maximum absolute-error bound. (3)
 
-c. Express the result in the form value ± error. (1)
-
-d. Find the maximum absolute-error bound for \(A-B\). (1)
-
-**Question 8 (3 marks)**
-
-A rectangle has measured length \(L=5.0\pm0.1\text{ m}\) and width \(W=2.0\pm0.1\text{ m}\).
-
-Using the first-order relative-error rule for a product:
-
-a. Calculate the estimated area. (1)
-
-b. Estimate the maximum relative error in the area. (1)
-
-c. Estimate the maximum absolute error in the area. (1)
-
-**Question 9 (3 marks)**
-
-Explain why relative errors are useful when estimating the error in a product or quotient. Then state the first-order rule for the maximum relative error in a product \(Q=AB\).
-
-## Part D — Accuracy check (4 marks)
-
-**Question 10 (4 marks)**
-
-A student calculates a value as 0.0048, while the accepted value is 0.0050.
-
-a. Calculate the absolute error. (1)
-
-b. Calculate the relative error. (2)
-
-c. Calculate the percentage error. (1)
+b. The approximate quotient \(z=x/y\), its maximum relative-error bound, and its maximum absolute-error bound. (3)
 
 ---
 
 ## Submission checklist
 
-Before submitting, check that you have:
-
-- [ ] Answered all ten questions.
-- [ ] Shown the formula used for each error calculation.
-- [ ] Distinguished absolute error from relative error.
-- [ ] Distinguished rounding from truncation.
-- [ ] Included units where appropriate.
-- [ ] Shown the propagation steps, not just the final results.
+- [ ] I showed the derivation steps in Questions 1 and 2.
+- [ ] I used absolute values when calculating error bounds.
+- [ ] I distinguished relative error from absolute error.
+- [ ] I showed substitutions and working in Questions 3 and 4.
 
 ## Marking record
 
 Leave this section unchanged until the test has been marked.
 
-- **Score:** /30
+- **Score:** /25
 - **Percentage:**
 - **Strengths:**
 - **Corrections required:**
