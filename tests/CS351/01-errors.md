@@ -3,7 +3,25 @@
 **Topic:** Numerical errors and error propagation  
 **Total:** 25 marks  
 **Suggested time:** 30–35 minutes  
-**Purpose:** Short warm-up before moving to the next CS351 topics.
+**Purpose:** A short warm-up before moving to the next CS351 topics.
+
+## Before you begin: notation guide
+
+The formulas in this test are written in a simpler text format.
+
+| Symbol or notation | Meaning |
+|---|---|
+| `x`, `y` | True values |
+| `x_approx`, `y_approx` | Approximate (measured or calculated) values |
+| `eAx`, `eAy` | Absolute errors in x and y |
+| `eAz` | Absolute error in the result z |
+| `abs(value)` | Absolute value: the size of a value without its positive or negative sign |
+| `/` | Division |
+| `*` | Multiplication |
+| `<=` | Less than or equal to |
+| `approx` | Approximately equal to |
+
+For example, `x / y` means x divided by y. The notation `abs(x)` means the absolute value of x.
 
 ## Instructions
 
@@ -17,71 +35,98 @@
 
 ## Question 1 — Addition and subtraction (5 marks)
 
-Let the true values be \(x\) and \(y\), and let their approximate values be \(\bar{x}\) and \(\bar{y}\). Define the absolute errors as \(e_{Ax}=|x-\bar{x}|\) and \(e_{Ay}=|y-\bar{y}|\).
+Let `x` and `y` be the true values, and let `x_approx` and `y_approx` be their approximate values.
+
+The absolute errors are:
+
+```
+eAx = abs(x - x_approx)
+eAy = abs(y - y_approx)
+```
 
 Starting from the definitions of addition and subtraction:
 
-a. Show that the maximum absolute error bound for \(z=x+y\) is
-\[
-e_{Az}\leq e_{Ax}+e_{Ay}.
-\]
-(3)
+**a.** Show that the maximum absolute-error bound for adding the two values is:
 
-b. Show that the same maximum absolute error bound applies to \(z=x-y\). (2)
+```
+eAz <= eAx + eAy
+```
+
+(3 marks)
+
+**b.** Show that the same maximum absolute-error bound applies when subtracting the two values.
+
+(2 marks)
 
 ## Question 2 — Multiplication and division (10 marks)
 
-Let
-\[
-z=xy,\qquad \bar{z}=\bar{x}\bar{y}
-\]
-for multiplication, and
-\[
-z=\frac{x}{y},\qquad \bar{z}=\frac{\bar{x}}{\bar{y}}
-\]
-for division.
+For multiplication:
 
-a. Derive the first-order relative-error propagation formula for multiplication. (4)
+```
+True result:        z = x * y
+Approximate result: z_approx = x_approx * y_approx
+```
 
-b. Derive the first-order relative-error propagation formula for division. Show the steps clearly and obtain
-\[
-e_{Az}\approx
-\left|\frac{x}{y}\right|
-\left(
-\left|\frac{e_{Ax}}{x}\right|
-+
-\left|\frac{e_{Ay}}{y}\right|
-\right).
-\]
-(6)
+For division:
 
-*Assume the input errors are small enough for products of error terms to be neglected. For division, assume \(y\neq 0\).*
+```
+True result:        z = x / y
+Approximate result: z_approx = x_approx / y_approx
+```
+
+**a.** Derive the first-order relative-error propagation formula for multiplication.
+
+(4 marks)
+
+**b.** Derive the first-order relative-error propagation formula for division. Show your steps clearly and obtain:
+
+```
+eAz approx abs(x / y) * (
+    abs(eAx / x) + abs(eAy / y)
+)
+```
+
+(6 marks)
+
+*Assume the input errors are small enough that products of error terms can be ignored. For division, y must not be zero.*
 
 ## Question 3 — Applying addition and subtraction rules (4 marks)
 
-Two quantities are measured as
-\[
-x=24.0\pm0.2,\qquad y=8.0\pm0.1.
-\]
+Two quantities are measured as:
+
+```
+x = 24.0 +/- 0.2
+y =  8.0 +/- 0.1
+```
 
 Calculate:
 
-a. The approximate value and maximum absolute-error bound for \(x+y\). (2)
+**a.** The approximate value and maximum absolute-error bound for `x + y`.
 
-b. The approximate value and maximum absolute-error bound for \(x-y\). (2)
+(2 marks)
+
+**b.** The approximate value and maximum absolute-error bound for `x - y`.
+
+(2 marks)
 
 ## Question 4 — Applying multiplication and division rules (6 marks)
 
-Two quantities are measured as
-\[
-x=12.0\pm0.1,\qquad y=4.00\pm0.02.
-\]
+Two quantities are measured as:
+
+```
+x = 12.0 +/- 0.1
+y =  4.00 +/- 0.02
+```
 
 Using the first-order relative-error propagation rule, calculate:
 
-a. The approximate product \(z=xy\), its maximum relative-error bound, and its maximum absolute-error bound. (3)
+**a.** The approximate product `z = x * y`, its maximum relative-error bound, and its maximum absolute-error bound.
 
-b. The approximate quotient \(z=x/y\), its maximum relative-error bound, and its maximum absolute-error bound. (3)
+(3 marks)
+
+**b.** The approximate quotient `z = x / y`, its maximum relative-error bound, and its maximum absolute-error bound.
+
+(3 marks)
 
 ---
 
